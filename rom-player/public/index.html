@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ROM Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header id="topbar">
+    <h1>ROM Player</h1>
+    <nav id="console-nav"></nav>
+    <div id="top-actions">
+      <label id="upload-btn" for="rom-input">+ Upload</label>
+      <input type="file" id="rom-input" accept=".nes,.smc,.sfc,.gba,.gb,.gbc,.md,.gen,.zip,.n64,.z64,.v64,.nds,.sms,.gg,.pce,.sgx,.lnx,.a26,.a78,.rom" hidden>
+      <input type="text" id="search" placeholder="Search games...">
+    </div>
+  </header>
+
+  <main id="content">
+    <div id="grid"></div>
+    <div id="empty-state">
+      <h2>No games yet</h2>
+      <p>Upload ROM files or place them in the roms/ folder.<br>Put Skraper box art PNGs in media/box2d/.</p>
+    </div>
+  </main>
+
+  <div id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

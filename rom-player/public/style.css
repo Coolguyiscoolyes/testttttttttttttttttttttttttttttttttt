@@ -1,0 +1,53 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f0f12; color: #e0e0e0; min-height: 100vh; }
+
+/* --- Top Bar --- */
+#topbar { position: sticky; top: 0; z-index: 50; background: #16161a; border-bottom: 1px solid #2a2a2e; padding: 10px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+#topbar h1 { font-size: 18px; font-weight: 700; color: #fff; letter-spacing: -0.3px; white-space: nowrap; }
+
+#console-nav { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; }
+.console-chip { padding: 5px 12px; border-radius: 20px; border: 1px solid #2a2a2e; background: transparent; color: #888; cursor: pointer; font-size: 12px; font-weight: 500; transition: all .15s; white-space: nowrap; }
+.console-chip:hover { border-color: #3b82f6; color: #3b82f6; }
+.console-chip.active { background: #3b82f6; border-color: #3b82f6; color: #fff; }
+
+#top-actions { display: flex; align-items: center; gap: 8px; }
+#upload-btn { display: inline-block; padding: 6px 14px; border-radius: 8px; background: #3b82f6; color: #fff; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .15s; white-space: nowrap; }
+#upload-btn:hover { background: #2563eb; }
+#search { padding: 6px 12px; border-radius: 8px; border: 1px solid #2a2a2e; background: #1a1a1e; color: #e0e0e0; font-size: 12px; outline: none; width: 180px; }
+#search:focus { border-color: #3b82f6; }
+
+/* --- Game Grid --- */
+#content { padding: 20px; max-width: 1400px; margin: 0 auto; }
+#grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 16px; }
+.game-card { background: #1a1a1e; border-radius: 12px; overflow: hidden; cursor: pointer; transition: transform .15s, box-shadow .15s; border: 1px solid #2a2a2e; }
+.game-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+.game-card .art { aspect-ratio: 3/4; background: #121216; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.game-card .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.game-card .art .placeholder { font-size: 36px; opacity: .3; }
+.game-card .info { padding: 10px 12px; }
+.game-card .info .game-title { font-size: 13px; font-weight: 600; color: #eee; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.3; }
+.game-card .info .game-meta { font-size: 11px; color: #666; margin-top: 4px; }
+
+/* --- Empty State --- */
+#empty-state { display: none; text-align: center; padding: 80px 20px; color: #555; }
+#empty-state h2 { font-size: 20px; margin-bottom: 8px; font-weight: 400; }
+#empty-state p { font-size: 14px; color: #444; }
+
+/* --- Play page --- */
+body.play-mode { overflow: hidden; background: #000; }
+#play-header { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; gap: 12px; padding: 8px 16px; background: rgba(0,0,0,0.7); backdrop-filter: blur(8px); }
+#play-header #back-btn { color: #fff; text-decoration: none; font-size: 14px; padding: 6px 14px; border-radius: 6px; background: rgba(255,255,255,0.1); transition: background .15s; }
+#play-header #back-btn:hover { background: rgba(255,255,255,0.2); }
+#play-header #rom-title { color: #aaa; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#play-container { width: 100vw; height: 100vh; }
+#play-container #game { width: 100%; height: 100%; }
+#play-container canvas { display: block; }
+
+#toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1a1a1e; border: 1px solid #2a2a2e; padding: 10px 24px; border-radius: 8px; font-size: 13px; color: #e0e0e0; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 200; }
+#toast.show { opacity: 1; }
+
+@media (max-width: 640px) {
+  #grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  #top-actions { width: 100%; }
+  #search { flex: 1; }
+}

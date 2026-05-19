@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playing - ROM Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="play-mode">
+  <div id="play-header">
+    <a href="/" id="back-btn">&larr; Library</a>
+    <span id="rom-title"></span>
+  </div>
+  <div id="play-container">
+    <div id="game"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const rom = params.get('rom');
+    if (!rom) { document.body.innerHTML = '<p style="color:red;padding:20px">No ROM specified.</p>'; throw new Error('no rom'); }
+
+    document.getElementById('rom-title').textContent = rom;
+
+    const ext = rom.split('.').pop().toLowerCase();
+    const consoleMap = {
+      nes: 'nes', smc: 'snes', sfc: 'snes', gba: 'gba', gb: 'gb', gbc: 'gbc',
+      md: 'genesis', gen: 'genesis', n64: 'n64', z64: 'n64', v64: 'n64',
+      nds: 'nds', sms: 'mastersystem', gg: 'gamegear', pce: 'pce', sgx: 'pce',
+      lnx: 'lynx', a26: 'atari2600', a78: 'atari7800', iso: 'psx', cue: 'psx', img: 'psx', bin: 'psx'
+    };
+    const system = consoleMap[ext] || 'nes';
+
+    EJS_player = '#game';
+    EJS_core = system;
+    EJS_gameUrl = '/roms/' + encodeURIComponent(rom);
+    EJS_pathtodata = 'https://cdn.emulatorjs.org/stable/data/';
+    EJS_startOnLoaded = true;
+  </script>
+  <script src="https://cdn.emulatorjs.org/stable/data/loader.js"></script>
+</body>
+</html>
